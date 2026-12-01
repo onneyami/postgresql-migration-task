@@ -16,7 +16,7 @@ resource "google_compute_firewall" "allow_http_postgres" {
 
   allow {
     protocol = "tcp"
-    ports    = ["80", "5432"]
+    ports    = ["22", "80", "5432"]
   }
 
   source_ranges = ["0.0.0.0/0"]
@@ -27,10 +27,10 @@ resource "google_compute_firewall" "allow_http_postgres" {
 
 # Destination Cloud SQL Instance (Managed by DMS)
 resource "google_sql_database_instance" "pg_dest_cloudsql" {
-  name                 = "pg-dest-cloudsql"
-  database_version     = "POSTGRES_16"
-  region               = var.region
-  deletion_protection  = false
+  name                = "pg-dest-cloudsql"
+  database_version    = "POSTGRES_16"
+  region              = var.region
+  deletion_protection = false
 
   settings {
     edition = "ENTERPRISE"
