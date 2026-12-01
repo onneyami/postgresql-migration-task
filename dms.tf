@@ -21,22 +21,22 @@ resource "google_database_migration_service_connection_profile" "dest_profile" {
   display_name          = "Cloud SQL PostgreSQL Destination"
 
   postgresql {
-    host                = google_sql_database_instance.pg_dest_cloudsql.public_ip_address
-    port                = 5432
-    username            = "postgres"
-    password            = var.db_password
-    cloud_sql_id        = google_sql_database_instance.pg_dest_cloudsql.name
+    host         = google_sql_database_instance.pg_dest_cloudsql.public_ip_address
+    port         = 5432
+    username     = "postgres"
+    password     = var.db_password
+    cloud_sql_id = google_sql_database_instance.pg_dest_cloudsql.name
   }
 }
 
 # DMS Continuous Migration Job
 resource "google_database_migration_service_migration_job" "pg_migration" {
-  location              = var.region
-  migration_job_id      = "vm-to-cloudsql-job"
-  display_name          = "VM to Cloud SQL Continuous Migration"
-  type                  = "CONTINUOUS"
-  source                = google_database_migration_service_connection_profile.source_profile.name
-  destination           = google_database_migration_service_connection_profile.dest_profile.name
+  location         = var.region
+  migration_job_id = "vm-to-cloudsql-job"
+  display_name     = "VM to Cloud SQL Continuous Migration"
+  type             = "CONTINUOUS"
+  source           = google_database_migration_service_connection_profile.source_profile.name
+  destination      = google_database_migration_service_connection_profile.dest_profile.name
 
   static_ip_connectivity {} # Uses IP allowlisting
 }

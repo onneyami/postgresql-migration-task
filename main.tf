@@ -12,7 +12,7 @@ resource "google_project_service" "apis" {
 # Firewall Rule for HTTP (PHP App) & PostgreSQL (DMS)
 resource "google_compute_firewall" "allow_http_postgres" {
   name    = "allow-http-and-postgres"
-  network = "default"
+  network = google_compute_network.lab_vpc.name
 
   allow {
     protocol = "tcp"
@@ -27,9 +27,9 @@ resource "google_compute_firewall" "allow_http_postgres" {
 
 # Destination Cloud SQL Instance (Managed by DMS)
 resource "google_sql_database_instance" "pg_dest_cloudsql" {
-  name             = "pg-dest-cloudsql"
-  database_version = "POSTGRES_16"
-  region           = var.region
+  name                = "pg-dest-cloudsql"
+  database_version    = "POSTGRES_16"
+  region              = var.region
   deletion_protection = false # Easy cleanup for lab
 
   settings {
