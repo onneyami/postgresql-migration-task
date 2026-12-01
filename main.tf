@@ -31,11 +31,6 @@ resource "google_sql_database_instance" "pg_dest_cloudsql" {
   database_version     = "POSTGRES_16"
   region               = var.region
   deletion_protection  = false
-  master_instance_name = google_database_migration_service_connection_profile.source_profile.connection_profile_id
-
-  replica_configuration {
-    failover_target = false
-  }
 
   settings {
     edition = "ENTERPRISE"
@@ -50,5 +45,5 @@ resource "google_sql_database_instance" "pg_dest_cloudsql" {
     }
   }
 
-  depends_on = [google_database_migration_service_connection_profile.source_profile]
+  depends_on = [google_project_service.apis]
 }
