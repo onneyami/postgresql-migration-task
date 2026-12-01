@@ -9,6 +9,7 @@ resource "google_database_migration_service_connection_profile" "source_profile"
     port     = 5432
     username = "dms_user"
     password = var.db_password
+    database = "app_db"
   }
 
   depends_on = [google_compute_instance.pg_source_vm]
@@ -25,7 +26,7 @@ resource "google_database_migration_service_connection_profile" "dest_profile" {
     port         = 5432
     username     = "postgres"
     password     = var.db_password
-    database     = "app_db"
+    database     = "postgres"
     cloud_sql_id = google_sql_database_instance.pg_dest_cloudsql.name
   }
 }
