@@ -33,7 +33,8 @@ resource "google_sql_database_instance" "pg_dest_cloudsql" {
   deletion_protection = false # Easy cleanup for lab
 
   settings {
-    tier = "db-custom-1-3840"
+    edition = "ENTERPRISE"
+    tier    = "db-custom-1-3840"
 
     ip_configuration {
       ipv4_enabled = true
