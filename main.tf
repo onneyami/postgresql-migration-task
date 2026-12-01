@@ -27,10 +27,15 @@ resource "google_compute_firewall" "allow_http_postgres" {
 
 # Destination Cloud SQL Instance (Managed by DMS)
 resource "google_sql_database_instance" "pg_dest_cloudsql" {
-  name                = "pg-dest-cloudsql"
-  database_version    = "POSTGRES_16"
-  region              = var.region
-  deletion_protection = false # Easy cleanup for lab
+  name                 = "pg-dest-cloudsql"
+  database_version     = "POSTGRES_16"
+  region               = var.region
+  deletion_protection  = false
+  master_instance_name = google_database_migration_service_connection_profile.source_profile.name
+
+  replica_configuration {
+    failover_target = false
+  }
 
   settings {
     edition = "ENTERPRISE"
@@ -45,5 +50,5 @@ resource "google_sql_database_instance" "pg_dest_cloudsql" {
     }
   }
 
-  depends_on = [google_project_service.apis]
+  depends_on = [google_database_migration_service_connection_profile.source_profile]
 }
