@@ -25,6 +25,7 @@ resource "google_database_migration_service_connection_profile" "dest_profile" {
     port         = 5432
     username     = "postgres"
     password     = var.db_password
+    database     = "app_db"
     cloud_sql_id = google_sql_database_instance.pg_dest_cloudsql.name
   }
 }
